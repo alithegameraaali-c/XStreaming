@@ -24,10 +24,11 @@ jobs:
           java-version: '17'
 
       - name: Install Yarn and project dependencies
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: |
-          if ! command -v yarn >/dev/null 2>&1; then
-            npm install -g yarn
-          fi
+          corepack enable
+          corepack prepare yarn@4.2.2 --activate
           yarn --version
           yarn install
 
